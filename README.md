@@ -1,59 +1,39 @@
-# Analise-de-dados-de-compras
-Análise de dados de compras de consumidores com python e biblioteca pandas.
+# Análise de Dados de Compras
 
-Missão: Analisar o Comportamento de Compra de Consumidores.
-Nível de Dificuldade: Alto
-Você recebeu a tarefa de analisar os dados de compras de um web site! Os dados estão no formato JSON e disponíveis junto com este notebook.
+Análise exploratória do comportamento de compra dos consumidores de uma loja online, feita em Python com pandas em um Jupyter Notebook. É um exercício de estudo em ciência de dados: o enunciado (a "missão") acompanha o notebook.
 
-No site, cada usuário efetua login usando sua conta pessoal e pode adquirir produtos à medida que navega pela lista de produtos oferecidos. Cada produto possui um valor de venda. Dados de idade e sexo de cada usuário foram coletados e estão fornecidos no arquivo JSON.
+> 🇺🇸 English version below.
 
-Seu trabalho é entregar uma análise de comportamento de compra dos consumidores. Esse é um tipo de atividade comum realizado por Cientistas de Dados e o resultado deste trabalho pode ser usado, por exemplo, para alimentar um modelo de Machine Learning e fazer previsões sobre comportamentos futuros.
+## Conteúdo
 
-Mas nesta missão você vai analisar o comportamento de compra dos consumidores usando o pacote Pandas da linguagem Python e seu relatório final deve incluir cada um dos seguintes itens:
+O notebook `missao5.ipynb` carrega `dados_compras.json` (780 compras com login, idade, sexo, item e valor) e responde, com tabelas:
 
-Contagem de Consumidores
+- **Consumidores:** total de consumidores únicos (573).
+- **Análise geral de compras:** número de itens únicos, número de compras, receita total e preço médio de compra.
+- **Demografia por gênero:** contagem e percentual de compradores masculinos, femininos e "outro / não divulgado".
+- **Compras por gênero:** valor total, preço médio e quantidade de compras por gênero, além do valor médio por comprador.
+- **Top 5 consumidores:** número de compras, valor total e média por login.
+- **Itens mais populares e mais lucrativos:** quantidade de compras, valor médio e valor total por item.
 
-Número total de consumidores
-Análise Geral de Compras
+Técnicas usadas: `pd.read_json`, `drop_duplicates`, `value_counts`, `groupby` com `count`/`sum`/`mean`, montagem de `DataFrame` a partir de `Series`, `sort_values` + `head` para rankings e formatação de valores com `map`.
 
-Número de itens exclusivos
-Preço médio de compra
-Número total de compras
-Rendimento total
-Informações Demográficas Por Gênero
+## Tecnologias
 
-Porcentagem e contagem de compradores masculinos
-Porcentagem e contagem de compradores do sexo feminino
-Porcentagem e contagem de outros / não divulgados
-Análise de Compras Por Gênero
+Python · pandas · NumPy · Jupyter Notebook
 
-Número de compras
-Preço médio de compra
-Valor Total de Compra
-Compras for faixa etária
-Identifique os 5 principais compradores pelo valor total de compra e, em seguida, liste (em uma tabela):
+## Como rodar
 
-Login
-Número de compras
-Preço médio de compra
-Valor Total de Compra
-Itens mais populares
-Identifique os 5 itens mais populares por contagem de compras e, em seguida, liste (em uma tabela):
+```bash
+pip install pandas numpy matplotlib seaborn notebook
+jupyter notebook missao5.ipynb
+```
 
-ID do item
-Nome do item
-Número de compras
-Preço do item
-Valor Total de Compra
-Itens mais lucrativos
-Identifique os 5 itens mais lucrativos pelo valor total de compra e, em seguida, liste (em uma tabela):
+O notebook foi executado com Python 3.9. Em versões recentes do pandas (2.x), chamadas como `groupby("Sexo").sum()` podem exigir `numeric_only=True` ou uma versão 1.x do pandas.
 
-ID do item
-Nome do item
-Número de compras
-Preço do item
-Valor Total de Compra
-Como considerações finais:
+---
 
-Seu script deve funcionar para o conjunto de dados fornecido.
-Você deve usar a Biblioteca Pandas e o Jupyter Notebook.
+## 🇺🇸 English
+
+A study project in data analysis: a Jupyter Notebook that uses pandas to analyse purchase data from an online store (`dados_compras.json`, 780 purchases). It reports the number of unique customers, overall sales figures, gender demographics, purchases by gender, the top 5 customers, and the most popular and most profitable items, using `groupby` aggregations, `value_counts` and DataFrame building.
+
+**Run it:** `pip install pandas numpy matplotlib seaborn notebook`, then `jupyter notebook missao5.ipynb`. It was run with Python 3.9; on pandas 2.x some `groupby(...).sum()` calls may need `numeric_only=True`.
